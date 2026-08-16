@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>我们的故事</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            min-height: 100vh;
+            min-height: calc(100vh + env(safe-area-inset-bottom));
+            background: #0b0e27;
+            background-image: radial-gradient(circle at 10% 20%, #201b48 0%, #0b0e27 60%);
+            font-family: "Microsoft Yahei", -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 星空 */
+        .star {
+            position: absolute;
+            background-color: #ffffff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* 全局像素爱心飘落 */
+        .falling-heart {
+            position: fixed;
+            top: -50px;
+            z-index: 250;
+            width: 20px;
+            height: 20px;
+            background: #ff8fab;
+            box-shadow:
+                -5px -5px 0 #ffc2ce,
+                5px -5px 0 #ffc2ce,
+                -5px 5px 0 #ff4d6d,
+                5px 5px 0 #ff4d6d,
+                0 5px 0 #ff4d6d,
+                0 10px 0 #ff4d6d;
+            animation: fallHeart 6s linear infinite;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        .falling-heart::before,
+        .falling-heart::after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff8fab;
+        }
+
+        .falling-heart::before {
+            top: -5px;
+            left: -5px;
+        }
+
+        .falling-heart::after {
+            top: -5px;
+            right: -5px;
+        }
+
+        @keyframes fallHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(120vh) rotate(360deg);
+            }
+        }
+
+        /* ==========像素字体========== */
+        @font-face {
+            font-family: "RoundPixel";
+            src: local("Courier New"), local("monospace");
+        }
+
+        .pixel-text {
+            font-family: "Courier New", monospace;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ==========像素窗口通用样式========== */
+        .pixel-window {
+            position: relative;
+            background: #1b1e4a;
+            border: 4px solid #ffb6c1;
+            box-shadow:
+                inset 0 0 0 2px #ff8faa,
+                0 0 0 4px #2f3363,
+                0 8px 25px rgba(0,0,0,0.45);
+            border-radius: 6px;
+            padding: 30px 22px 24px;
+            text-align: center;
+            min-width: 280px;
+            max-width: 92vw;
+            image-rendering: pixelated;
+        }
+
+        .pixel-window .pixel-heart {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #ff8fab;
+            box-shadow:
+                -6px -6px 0 #ffc2ce,
+                6px -6px 0 #ffc2ce,
+                -6px 6px 0 #ff4d6d,
+                6px 6px 0 #ff4d6d,
+                0 6px 0 #ff4d6d,
+                0 12px 0 #ff4d6d;
+        }
+
+        .pixel-window .pixel-heart::before,
+        .pixel-window .pixel-heart::after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ff8fab;
+        }
+
+        .pixel-window .pixel-heart::before {
+            top: -6px;
+            left: -6px;
+        }
+
+        .pixel-window .pixel-heart::after {
+            top: -6px;
+            right: -6px;
+        }
+
+        .pixel-window .heart-1 {
+            top: -12px;
+            left: -12px;
+            transform: rotate(-15deg);
+            animation: floatHeart 2.5s infinite ease-in-out;
+        }
+
+        .pixel-window .heart-2 {
+            top: -10px;
+            right: -10px;
+            transform: rotate(10deg);
+            animation: floatHeart 2s infinite ease-in-out;
+        }
+
+        .pixel-window .heart-3 {
+            bottom: -14px;
+            left: 10%;
+            transform: rotate(5deg);
+            animation: floatHeart 3s infinite ease-in-out;
+        }
+
+        .pixel-window .heart-4 {
+            bottom: -14px;
+            right: 10%;
+            transform: rotate(-8deg);
+            animation: floatHeart 2.2s infinite ease-in-out;
+        }
+
+        /* ==========封面========== */
+        .start-cover {
+            position: fixed;
+            inset: 0;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            z-index: 300;
+            background: #0b0e27;
+            background-image: radial-gradient(circle at 10% 20%, #201b48 0%, #0b0e27 60%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease, visibility 1s ease;
+            image-rendering: pixelated;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .start-cover.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .cover-envelope {
+            position: relative;
+            width: 64px;
+            height: 46px;
+            background: #ff8fab;
+            box-shadow:
+                inset 0 0 0 6px #ffc2ce,
+                0 6px 0 #ff4d6d;
+            margin-bottom: 24px;
+            animation: floatHeart 3s infinite ease-in-out;
+        }
+
+        .cover-envelope::before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 26px;
+            background: #ffc2ce;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+        }
+
+        .cover-title {
+            text-align: center;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            padding: 0 8px;
+        }
+
+        .cover-title .line1 {
+            font-size: clamp(34px, 8vw, 48px);
+            color: #ffd700;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .cover-title .line2,
+        .cover-title .line3 {
+            font-size: clamp(20px, 5vw, 28px);
+            color: #ffb6c1;
+            font-weight: bold;
+        }
+
+        .start-btn {
+            position: relative;
+            padding: 14px 42px;
+            border: none;
+            border-radius: 4px;
+            background: #ff8fab;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            cursor: pointer;
+            text-shadow: none;
+            box-shadow:
+                inset 0 -5px 0 #ff4d6d,
+                0 5px 0 #d63550,
+                0 10px 18px rgba(0,0,0,0.3);
+            transition: 0.15s ease;
+            image-rendering: pixelated;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            background: #ff7c9e;
+        }
+
+        .start-btn:active {
+            transform: translateY(3px);
+            box-shadow:
+                inset 0 -2px 0 #ff4d6d,
+                0 2px 0 #d63550;
+        }
+
+        /* ==========验证说明页========== */
+        .verify-page {
+            position: fixed;
+            inset: 0;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            z-index: 280;
+            background: #0b0e27;
+            background-image: radial-gradient(circle at 10% 20%, #201b48 0%, #0b0e27 60%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .verify-page.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .verify-title {
+            font-size: clamp(22px, 6vw, 32px);
+            color: #ffb6c1;
+            line-height: 1.6;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        .verify-sub {
+            color: #e2c5e8;
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            background: #4a4d7a;
+            box-shadow: inset -2px -2px 0 #25274d;
+        }
+
+        .dot.active {
+            background: #ff8fab;
+            box-shadow: inset -2px -2px 0 #ff4d6d;
+        }
+
+        .next-btn {
+            padding: 14px 36px;
+            border: none;
+            border-radius: 4px;
+            background: #ff8fab;
+            color: #fff;
+            font-size: 17px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            text-shadow: none;
+            box-shadow:
+                inset 0 -4px 0 #ff4d6d,
+                0 4px 0 #d63550,
+                0 8px 12px rgba(0,0,0,0.25);
+            transition: 0.15s ease;
+            image-rendering: pixelated;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            background: #ff7c9e;
+        }
+
+        .next-btn:active {
+            transform: translateY(2px);
+            box-shadow:
+                inset 0 -2px 0 #ff4d6d,
+                0 2px 0 #d63550;
+        }
+
+        /* ==========像素装饰元素========== */
+        .pixel-deco {
+            position: absolute;
+            image-rendering: pixelated;
+            animation: floatHeart 2.8s infinite ease-in-out;
+        }
+
+        @media (max-width: 400px) {
+            .rose { width: 18px; height: 24px; }
+            .px-heart { width: 20px; height: 20px; }
+        }
+
+        .px-heart {
+            width: 24px;
+            height: 24px;
+            background: #ff8fab;
+            box-shadow:
+                -6px -6px 0 #ffc2ce,
+                6px -6px 0 #ffc2ce,
+                -6px 6px 0 #ff4d6d,
+                6px 6px 0 #ff4d6d,
+                0 6px 0 #ff4d6d,
+                0 12px 0 #ff4d6d;
+        }
+
+        .px-heart::before,
+        .px-heart::after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ff8fab;
+        }
+
+        .px-heart::before { top: -6px; left: -6px; }
+        .px-heart::after { top: -6px; right: -6px; }
+
+        .rose {
+            width: 22px;
+            height: 28px;
+        }
+
+        .rose::before {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: #ff4d6d;
+            border-radius: 50% 50% 45% 45%;
+            box-shadow:
+                inset -4px -4px 0 #ff8fab,
+                inset 4px 4px 0 #d63550;
+            top: 0;
+        }
+
+        .rose::after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 6px;
+            height: 14px;
+            background: #4caf50;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 0 0 2px 2px;
+        }
+
+        .d1 { top: 8%; left: 5%; animation-delay: 0s; }
+        .d2 { top: 12%; right: 5%; animation-delay: 0.5s; }
+        .d3 { bottom: 14%; left: 6%; animation-delay: 1s; }
+        .d4 { bottom: 14%; right: 6%; animation-delay: 1.5s; }
+        .d5 { top: 48%; left: 4%; animation-delay: 0.3s; }
+        .d6 { top: 48%; right: 4%; animation-delay: 0.8s; }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+            50% { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+        }
+
+        /* ==========正文区域========== */
+        .wrap {
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .wrap.show-content {
+            animation: pageFade 1.6s ease forwards;
+        }
+
+        @keyframes pageFade {
+            to { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 30px 14px;
+        }
+
+        .title-box {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .title {
+            font-size: clamp(22px, 6vw, 30px);
+            color: #ffb6c1;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pixel-envelope {
+            position: relative;
+            width: 28px;
+            height: 20px;
+            background: #ff8fab;
+            box-shadow:
+                inset 0 0 0 4px #ffc2ce,
+                0 4px 0 #ff4d6d;
+            flex-shrink: 0;
+        }
+
+        .pixel-envelope::before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: #ffc2ce;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+        }
+
+        .sub-title {
+            font-size: clamp(14px, 3vw, 16px);
+            color: #e2c5e8;
+            letter-spacing: 2px;
+        }
+
+        .letter-card {
+            position: relative;
+            background: #1b1e4a;
+            border: 4px solid #ffb6c1;
+            box-shadow:
+                inset 0 0 0 2px #ff8faa,
+                0 0 0 4px #2f3363,
+                0 8px 25px rgba(0,0,0,0.45);
+            border-radius: 6px;
+            padding: clamp(20px, 5vw, 34px) clamp(16px, 4vw, 28px);
+            line-height: 2.0;
+            font-size: clamp(15px, 3.2vw, 17px);
+            color: #ffeef2;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            image-rendering: pixelated;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-6px);
+            box-shadow:
+                inset 0 0 0 2px #ff8faa,
+                0 0 0 4px #2f3363,
+                0 14px 35px rgba(0,0,0,0.5);
+        }
+
+        .letter-card p {
+            margin-bottom: 16px;
+        }
+
+        .card-heart {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: #ff8fab;
+            box-shadow:
+                -5px -5px 0 #ffc2ce,
+                5px -5px 0 #ffc2ce,
+                -5px 5px 0 #ff4d6d,
+                5px 5px 0 #ff4d6d,
+                0 5px 0 #ff4d6d,
+                0 10px 0 #ff4d6d;
+        }
+
+        .card-heart::before,
+        .card-heart::after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            background: #ff8fab;
+        }
+
+        .card-heart::before { top: -5px; left: -5px; }
+        .card-heart::after { top: -5px; right: -5px; }
+
+        .card-heart-1 { top: -10px; left: 14px; transform: rotate(-12deg); animation: floatHeart 2.8s infinite ease-in-out; }
+        .card-heart-2 { top: -8px; right: 14px; transform: rotate(8deg); animation: floatHeart 2.2s infinite ease-in-out; }
+        .card-heart-3 { bottom: -12px; left: 10%; transform: rotate(6deg); animation: floatHeart 3.2s infinite ease-in-out; }
+        .card-heart-4 { bottom: -12px; right: 10%; transform: rotate(-6deg); animation: floatHeart 2.5s infinite ease-in-out; }
+
+        .pixel-star {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #ffd700;
+            box-shadow:
+                -4px -4px 0 #fff9c4,
+                4px -4px 0 #fff9c4,
+                -4px 4px 0 #ffb300,
+                4px 4px 0 #ffb300;
+            animation: twinkleStar 2s infinite ease-in-out;
+        }
+
+        .pixel-star::before,
+        .pixel-star::after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ffd700;
+        }
+
+        .pixel-star::before { top: -4px; left: -4px; }
+        .pixel-star::after { top: -4px; right: -4px; }
+
+        .star-1 { top: 10px; left: 40px; animation-delay: 0s; }
+        .star-2 { top: 14px; right: 40px; animation-delay: 0.6s; }
+        .star-3 { bottom: 10px; left: 50px; animation-delay: 1.2s; }
+        .star-4 { bottom: 14px; right: 50px; animation-delay: 1.8s; }
+
+        .sign {
+            text-align: right;
+            margin-top: 32px;
+            color: #ffc8d4;
+        }
+
+        .end-hint {
+            text-align: center;
+            margin-top: 24px;
+            color: #b8a2c9;
+            font-size: 14px;
+        }
+
+        .follow-light {
+            position: fixed;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,170,200,0.15), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        .player-circle {
+            position: fixed;
+            right: 12px;
+            bottom: calc(12px + env(safe-area-inset-bottom));
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #0b0e27;
+            overflow: hidden;
+            z-index: 99;
+        }
+
+        #aplayer {
+            position: absolute !important;
+            width: 0 !important;
+            height: 0 !important;
+            overflow: hidden !important;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .play-btn {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            left: 0;
+            top: 0;
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .play-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: #ffc8d4;
+        }
+
+        .play-btn.playing svg {
+            display: none;
+        }
+
+        .pause-icon {
+            display: none;
+            width: 20px;
+            height: 20px;
+            fill: #ffc8d4;
+        }
+
+        .play-btn.playing .pause-icon {
+            display: block;
+        }
+
+        /* 问题弹窗 */
+        .question-modal {
+            position: fixed;
+            inset: 0;
+            padding: 16px;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            background: rgba(0,0,0,0.78);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+
+        .question-modal.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .q-title {
+            font-size: 20px;
+            color: #ffd6e0;
+            margin-bottom: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: none;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-yes,
+        .btn-no {
+            position: relative;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.15s ease;
+            text-shadow: none;
+            image-rendering: pixelated;
+        }
+
+        .btn-yes {
+            background: #ff8fab;
+            color: #fff;
+            box-shadow:
+                inset 0 -4px 0 #ff4d6d,
+                0 4px 0 #d63550,
+                0 8px 12px rgba(0,0,0,0.25);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-2px);
+            background: #ff7c9e;
+        }
+
+        .btn-yes:active {
+            transform: translateY(2px);
+            box-shadow:
+                inset 0 -2px 0 #ff4d6d,
+                0 2px 0 #d63550;
+        }
+
+        .btn-no {
+            background: #4a4d7a;
+            color: #ddd;
+            box-shadow:
+                inset 0 -4px 0 #36395e,
+                0 4px 0 #25274d,
+                0 8px 12px rgba(0,0,0,0.25);
+        }
+
+        .btn-no:hover {
+            background: #555890;
+            transform: translateY(-2px);
+        }
+
+        .btn-no:active {
+            transform: translateY(2px);
+            box-shadow:
+                inset 0 -2px 0 #36395e,
+                0 2px 0 #25274d;
+        }
+
+        .btn-heart {
+            margin: 0 4px;
+            color: #ff4d6d;
+            font-size: 17px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 星空 -->
+<div class="star" style="width:2px;height:2px;left:10%;top:20%;animation-delay:0s;"></div>
+<div class="star" style="width:3px;height:3px;left:30%;top:10%;animation-delay:0.5s;"></div>
+<div class="star" style="width:2px;height:2px;left:50%;top:15%;animation-delay:1s;"></div>
+<div class="star" style="width:3px;height:3px;left:70%;top:25%;animation-delay:1.5s;"></div>
+<div class="star" style="width:2px;height:2px;left:20%;top:40%;animation-delay:0.3s;"></div>
+<div class="star" style="width:3px;height:3px;left:60%;top:35%;animation-delay:0.8s;"></div>
+<div class="star" style="width:2px;height:2px;left:80%;top:50%;animation-delay:1.3s;"></div>
+<div class="star" style="width:3px;height:3px;left:40%;top:60%;animation-delay:1.8s;"></div>
+<div class="star" style="width:2px;height:2px;left:15%;top:70%;animation-delay:0.2s;"></div>
+<div class="star" style="width:3px;height:3px;left:85%;top:80%;animation-delay:0.7s;"></div>
+
+<!-- 封面 -->
+<div class="start-cover" id="startCover">
+    <div class="pixel-deco rose d1"></div>
+    <div class="pixel-deco px-heart d2"></div>
+    <div class="pixel-deco rose d3"></div>
+    <div class="pixel-deco px-heart d4"></div>
+    <div class="pixel-deco rose d5"></div>
+    <div class="pixel-deco px-heart d6"></div>
+
+    <div class="pixel-window">
+        <div class="pixel-heart heart-1"></div>
+        <div class="pixel-heart heart-2"></div>
+        <div class="pixel-heart heart-3"></div>
+        <div class="pixel-heart heart-4"></div>
+
+        <div class="cover-envelope"></div>
+
+        <div class="cover-title pixel-text">
+            <div class="line1">叮咚！</div>
+            <div class="line2">您有一封信件已送达！</div>
+            <div class="line3">请查收！</div>
+        </div>
+
+        <button class="start-btn" id="startBtn">接收</button>
+    </div>
+</div>
+
+<!-- 验证说明页 -->
+<div class="verify-page" id="verifyPage">
+    <div class="pixel-window">
+        <div class="pixel-heart heart-1"></div>
+        <div class="pixel-heart heart-2"></div>
+        <div class="pixel-heart heart-3"></div>
+        <div class="pixel-heart heart-4"></div>
+
+        <div class="cover-envelope"></div>
+
+        <div class="verify-title pixel-text">为了确保本人接收，请回答三个问题</div>
+        <div class="verify-sub">每一题都要认真回答哦</div>
+
+        <div class="progress-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <button class="next-btn" id="nextBtn">开始验证</button>
+    </div>
+</div>
+
+<div class="player-circle">
+    <div id="aplayer"></div>
+    <div class="play-btn" id="playBtn">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="pause-icon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </div>
+</div>
+
+<!-- 问题弹窗 -->
+<div class="question-modal" id="questionModal">
+    <div class="pixel-window">
+        <div class="pixel-heart heart-1"></div>
+        <div class="pixel-heart heart-2"></div>
+        <div class="pixel-heart heart-3"></div>
+        <div class="pixel-heart heart-4"></div>
+
+        <div class="q-title" id="questionText">你愿意跟我分享情绪吗？</div>
+
+        <div class="btn-group">
+            <button class="btn-yes" id="btnYes">
+                <span class="btn-heart">♥</span>
+                愿意
+                <span class="btn-heart">♥</span>
+            </button>
+            <button class="btn-no" id="btnNo">
+                不愿意
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="follow-light"></div>
+
+<div class="wrap" id="pageWrap">
+    <div class="container">
+        <div class="title-box">
+            <h1 class="title">
+                <span class="pixel-envelope"></span>
+                勇敢·同频·开心·期待
+            </h1>
+            <div class="sub-title">懂得永恒，得要我们</div>
+        </div>
+
+        <div class="letter-card">
+            <div class="card-heart card-heart-1"></div>
+            <div class="card-heart card-heart-2"></div>
+            <div class="card-heart card-heart-3"></div>
+            <div class="card-heart card-heart-4"></div>
+
+            <div class="pixel-star star-1"></div>
+            <div class="pixel-star star-2"></div>
+            <div class="pixel-star star-3"></div>
+            <div class="pixel-star star-4"></div>
+
+            <p>亲爱的好宝儿：</p>
+            <p>啊嘞嘞！一下子就到七夕了，你敢信！感觉刚跟你见面的时候还犹在昨天，不得不说，有你在的日子真想一天当成三天用啊！但遗憾的是，今年的七夕我陪不到你，我只能想到这种方式，给你一个「虚拟」但「永远不会坏」的礼物了。（PS：应该会喜欢吧）</p>
+            <p>我们的经历很梦幻，都是可以写小说的情节了，女生的勇敢，男生的回应，哇塞！还是得感叹，缘分的魅力。要不是你勇敢，都不知道我会错过什么，你现在要是在我身边，高低给你来一个超长待机的啵啵！</p>
+            <p>因为你的勇敢，我才拥有一个如此跟我同频，如此让我感到满意的女生。各个方面，开心的、好吃的、好玩的，你真的是我这个世界上另一半，就连名字缩写都是相反，命中注定。都说我眼光高，欸，这不，我不就找到了嘛~</p>
+            <p>碰到你，接触你，喜欢你，都是让人非常开心的事情，慢慢的慢慢的，我很想跟你做一些「情侣」之间的事情，就像我们抱在一起，相互依偎，谈天说地都是一件快乐的事情，更别说其他的了。你别说，在上班的时候还能跟你在外面吃饭，现在反而没这机会了，可恶啊！</p>
+            <p>时间还很长，就算是我们现在这样子的相处状态，我们这快三个月的时间，也是快乐远远大于等待，所以到时候真真正正的在一起生活，该有多开心幸福。以前，我对于我以后的生活的期待就是，有一个跟我在一起干什么都很开心的女生，去度过每一天，以前这个女生的名字只是：「女生」，但现在她的名字叫做。</p>
+            <p>我的另一半：「LT」</p>
+            <p>（吕警官，记得看完收拾下场地）</p>
+
+            <div class="sign">TL❤LT<br>2026 七夕</div>
+        </div>
+
+        <div class="end-hint">
+            💖 See U Next Time 下次见！
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script>
+<script>
+// 星空
+function createStar() {
+    const body = document.body;
+    for (let i = 0; i < 140; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        body.appendChild(star);
+    }
+}
+
+// 全局像素爱心飘落
+function createFallingHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'falling-heart';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+    heart.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+}
+
+// 鼠标光晕
+const followDom = document.querySelector('.follow-light');
+document.addEventListener('mousemove', e => {
+    followDom.style.left = e.clientX + 'px';
+    followDom.style.top = e.clientY + 'px';
+});
+
+createStar();
+setInterval(createFallingHeart, 1200);
+
+// APlayer
+const ap = new APlayer({
+    container: document.getElementById('aplayer'),
+    mini: false,
+    fixed: false,
+    loop: 'all',
+    audio: [{
+        name: '沦陷',
+        artist: '贾格JuggShots',
+        url: 'https://tilit-1.github.io/love-audio/lunxian.mp3'
+    }]
+});
+
+const playBtn = document.getElementById('playBtn');
+playBtn.addEventListener('click', () => {
+    if (ap.audio.paused) {
+        ap.play();
+        playBtn.classList.add('playing');
+    } else {
+        ap.pause();
+        playBtn.classList.remove('playing');
+    }
+});
+
+ap.on('play', () => playBtn.classList.add('playing'));
+ap.on('pause', () => playBtn.classList.remove('playing'));
+
+let played = false;
+
+// 音效
+function playKeySound() {
+    try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        oscillator.type = 'square';
+        oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+
+        gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+
+        oscillator.start(audioCtx.currentTime);
+        oscillator.stop(audioCtx.currentTime + 0.12);
+    } catch (e) {}
+}
+
+function playConfirmSound() {
+    try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        oscillator.type = 'square';
+        oscillator.frequency.setValueAtTime(523, audioCtx.currentTime);
+        oscillator.frequency.setValueAtTime(659, audioCtx.currentTime + 0.08);
+        oscillator.frequency.setValueAtTime(784, audioCtx.currentTime + 0.16);
+
+        gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+
+        oscillator.start(audioCtx.currentTime);
+        oscillator.stop(audioCtx.currentTime + 0.25);
+    } catch (e) {}
+}
+
+// 页面元素
+const startCover = document.getElementById('startCover');
+const verifyPage = document.getElementById('verifyPage');
+const nextBtn = document.getElementById('nextBtn');
+const modal = document.getElementById('questionModal');
+const questionText = document.getElementById('questionText');
+const btnYes = document.getElementById('btnYes');
+const btnNo = document.getElementById('btnNo');
+const pageWrap = document.getElementById('pageWrap');
+
+// 三道问题
+const questions = [
+    "你愿意跟我分享情绪吗？",
+    "你愿意跟我享受幸福吗？",
+    "你愿意跟我共度余生吗？"
+];
+
+let currentQuestion = 0;
+
+// 初始状态
+window.addEventListener('load', () => {
+    pageWrap.style.opacity = "0";
+    verifyPage.classList.add('hidden');
+});
+
+// 点击接收
+startBtn.addEventListener('click', () => {
+    playKeySound();
+    startCover.classList.add('fade-out');
+    setTimeout(() => {
+        verifyPage.classList.remove('hidden');
+    }, 1000);
+});
+
+// 开始验证
+nextBtn.addEventListener('click', () => {
+    playKeySound();
+    verifyPage.classList.add('hidden');
+    showQuestion();
+});
+
+// 显示当前问题【修复：每次新题目重置不愿意按钮位置】
+function showQuestion() {
+    btnNo.style.transform = '';
+    questionText.textContent = questions[currentQuestion];
+    modal.classList.add('show');
+}
+
+// 不愿意按钮逃跑
+function moveNoBtn() {
+    const maxX = 120;
+    const maxY = 110;
+    const offsetX = (Math.random() - 0.5) * maxX;
+    const offsetY = (Math.random() - 0.5) * maxY;
+    btnNo.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+}
+
+btnNo.addEventListener('mouseenter', moveNoBtn);
+btnNo.addEventListener('touchstart', moveNoBtn);
+btnNo.addEventListener('click', e => {
+    e.preventDefault();
+    moveNoBtn();
+});
+
+// 愿意按钮：进入下一题或进入正文
+btnYes.addEventListener('click', () => {
+    playConfirmSound();
+    modal.classList.remove('show');
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        setTimeout(() => {
+            showQuestion();
+        }, 1200);
+    } else {
+        setTimeout(() => {
+            pageWrap.classList.add('show-content');
+            if (!played) {
+                ap.play();
+                played = true;
+            }
+        }, 1200);
+    }
+});
+</script>
+</body>
+</html>
